@@ -28,7 +28,7 @@ const year = new Date().getFullYear();
     </div>
     <div>
       <h2>{ui.home[lang]}</h2>
-      <ul>
+      <ul class="pages">
         {links.map((k) => <li><a href={pagePath(lang, k)}>{nav[k][lang]}</a></li>)}
         <li><a href={pagePath(lang, 'credits')}>{ui.credits[lang]}</a></li>
       </ul>
@@ -50,4 +50,6 @@ const year = new Date().getFullYear();
   .legal-row a { display: inline-block; padding: .35rem 0; }
   .site-footer a { display: inline-block; padding-block: .45rem; min-height: 40px; }
   .site-footer li { margin-block: .1rem; }
+  @media (min-width: 720px) { .pages { columns: 2; column-gap: 2rem; } .pages li { break-inside: avoid; } }
+  @media (min-width: 720px) and (pointer: fine) { .site-footer a { min-height: 0; padding-block: .3rem; } }
 </style>

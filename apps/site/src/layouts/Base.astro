@@ -33,6 +33,10 @@ const schema = {
   email: site.email,
   address: { '@type': 'PostalAddress', streetAddress: site.address.street.en, addressLocality: 'Latur', addressRegion: 'Maharashtra', postalCode: site.address.postalCode, addressCountry: 'IN' },
   hasMap: mapsLink(),
+  hasMenu: new URL(pagePath(lang, 'menu'), SITE_URL).href,
+  founder: { '@type': 'Person', name: site.owner.en, alternateName: [site.owner.mr, site.owner.hi] },
+  knowsLanguage: ['mr', 'hi', 'en'],
+  contactPoint: { '@type': 'ContactPoint', telephone: `+${site.phoneIntl}`, contactType: 'customer service', availableLanguage: ['Marathi', 'Hindi', 'English'] },
   servesCuisine: ['Maharashtrian', 'South Indian', 'Rajasthani', 'Gujarati', 'Bengali', 'Indo-Chinese', 'Vegetarian'],
   areaServed: site.areas.map((a) => (a.key === 'maharashtra' ? { '@type': 'State', name: 'Maharashtra' } : { '@type': 'City', name: a.en })),
   sameAs: Object.values(site.social).filter(Boolean),
@@ -58,7 +62,7 @@ const breadcrumb = page === 'home' ? null : {
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#7a1f2b" />
-    {noindex && <meta name="robots" content="noindex" />}
+    {noindex ? <meta name="robots" content="noindex" /> : <meta name="robots" content="index, follow, max-image-preview:large" />}
     <link rel="canonical" href={canonical} />
     {LANGS.map((l) => <link rel="alternate" hreflang={l} href={new URL(pagePath(l, page), SITE_URL).href} />)}
     <link rel="alternate" hreflang="x-default" href={new URL(pagePath('mr', page), SITE_URL).href} />
@@ -72,7 +76,11 @@ const breadcrumb = page === 'home' ? null : {
     <meta property="og:image" content={new URL('/art/og-card.png', SITE_URL).href} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={site.name[lang]} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={new URL('/art/og-card.png', SITE_URL).href} />
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     {breadcrumb && <script type="application/ld+json" set:html={JSON.stringify(breadcrumb)} />}
   </head>

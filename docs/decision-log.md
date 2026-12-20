@@ -82,3 +82,10 @@ Not done yet: sticky Save bars and Delete placement (F08, F10), shorter lead for
 - No prices anywhere on the website: owner/team quote manually.
 - Testimonials slider built but list is empty by design (real, consented reviews only). Add to `src/content/testimonials.ts`; photos in `public/photos/testimonials/`.
 - UAT fixes: stable seed menu ids, payment amount cap, nav label, footer tap targets, branded 404.
+
+## Improvement pass (design, security, SEO skills)
+- Added security headers (CSP, HSTS, frame-ancestors none, nosniff, referrer and permissions policy) in `apps/site/public/_headers` (Netlify, Cloudflare Pages) and `apps/site/vercel.json` (Vercel). CSP checked on home, quote, menu and admin: no violations.
+- Schema.org: added founder, hasMenu, contactPoint, knowsLanguage; robots max-image-preview; twitter and og image alt tags.
+- Footer: page links in two columns on desktop.
+- `npm audit` shows only build-time dev dependencies (css-what via astro tooling), not shipped to visitors; the suggested fix downgrades Astro, so left alone.
+- Still open: real domain (canonical/sitemap placeholder), real testimonials, owner facts for FAQ/booking terms, Google Business Profile.
