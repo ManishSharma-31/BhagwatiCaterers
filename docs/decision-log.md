@@ -89,3 +89,4 @@ Not done yet: sticky Save bars and Delete placement (F08, F10), shorter lead for
 - Footer: page links in two columns on desktop.
 - `npm audit` shows only build-time dev dependencies (css-what via astro tooling), not shipped to visitors; the suggested fix downgrades Astro, so left alone.
 - Still open: real domain (canonical/sitemap placeholder), real testimonials, owner facts for FAQ/booking terms, Google Business Profile.
+- Domain set to bhagwati-caterers.in (canonical, hreflang, sitemap, robots, JSON-LD).
