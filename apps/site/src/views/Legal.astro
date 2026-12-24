@@ -16,7 +16,7 @@ const others = (['terms', 'privacy', 'cookies'] as const).filter((x) => x !== ke
     <div class="wrap prose">
       <h1>{d.title}</h1>
       <p class="lead">{d.lead}</p>
-      <p class="updated">{k.updatedLabel}: <time datetime={k.updatedIso}>{k.updatedDate}</time></p>
+      <p class="updated">{k.updatedLabel}: <time datetime={page === 'cookies' ? '2026-12-24' : k.updatedIso}>{page === 'cookies' ? k.cookiesUpdatedDate : k.updatedDate}</time></p>
 
       <aside class="summary card" aria-labelledby="sum-h">
         <h2 id="sum-h">{k.summaryTitle}</h2>

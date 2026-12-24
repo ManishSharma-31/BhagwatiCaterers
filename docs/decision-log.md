@@ -82,3 +82,10 @@ Not done yet: sticky Save bars and Delete placement (F08, F10), shorter lead for
 - No prices anywhere on the website: owner/team quote manually.
 - Testimonials slider built but list is empty by design (real, consented reviews only). Add to `src/content/testimonials.ts`; photos in `public/photos/testimonials/`.
 - UAT fixes: stable seed menu ids, payment amount cap, nav label, footer tap targets, branded 404.
+
+## 2026-12-24 Marathi heading font and layout fixes
+- Marathi headings now use Tiro Devanagari Marathi. Yatra One showed broken joined letters (शुद्‌ध instead of शुद्ध) whenever the page language was Marathi. English and Hindi keep Yatra One.
+- Cookie Policy corrected in mr/en/hi: selected dishes are saved with the enquiry when the quote form is sent. Its "last updated" date is now separate from Terms and Privacy.
+- "Three cuisines" wording removed (the site lists six).
+- Layout: centred home intro lines and buttons, quote panel aligned with the form, footer clear of the floating bar, one-row phone header.
+- Sample testimonials kept for now at the user's request. They must be removed before launch.

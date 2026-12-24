@@ -72,7 +72,7 @@
 | Font | Licence | Source | Checked on |
 |---|---|---|---|
 | Yatra One | OFL 1.1 | Google Fonts **[VERIFY]** | |
-| Tiro Devanagari Marathi | OFL 1.1 | Fontsource (checked in research) | 2026-11-27 |
+| Tiro Devanagari Marathi | OFL 1.1 | Fontsource (package licence OFL-1.1) | 2026-12-24 |
 | Mukta | OFL 1.1 | Google Fonts **[VERIFY]** | |
 | Poppins | OFL 1.1 | Google Fonts **[VERIFY]** | |
 

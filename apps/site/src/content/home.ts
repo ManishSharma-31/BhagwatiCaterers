@@ -53,7 +53,7 @@ export const home: Record<Lang, HomeCopy> = {
         points: ['आधी ऑर्डर द्यावी लागते', 'पदार्थांची यादी फोनवर सांगतो'],
       },
     ],
-    cuisineTitle: 'आमचे जेवण: तीन प्रकार',
+    cuisineTitle: 'आमचे जेवण: मेनूची एक झलक',
     cuisineNote: 'हे पदार्थ उदाहरणादाखल आहेत. अंतिम मेनू तुमच्या कार्यक्रमानुसार ठरतो.',
     cuisines: [
       { icon: '/art/icon-puran-poli.svg', title: 'महाराष्ट्रीयन', dishes: 'पुरणपोळी, मोदक, मिसळ, भाकरी-पिठलं, मसाले भात, वरण-भात' },
@@ -103,7 +103,7 @@ export const home: Record<Lang, HomeCopy> = {
         points: ['Order in advance', 'Dish list shared by phone'],
       },
     ],
-    cuisineTitle: 'Our food: three cuisines',
+    cuisineTitle: 'Our food: a look at the menu',
     cuisineNote: 'These dishes are examples. The final menu is planned for your event.',
     cuisines: [
       { icon: '/art/icon-puran-poli.svg', title: 'Maharashtrian', dishes: 'Puran poli, modak, misal, bhakri with pithla, masale bhat, varan bhat' },
@@ -153,7 +153,7 @@ export const home: Record<Lang, HomeCopy> = {
         points: ['पहले से ऑर्डर देना होता है', 'व्यंजनों की सूची फ़ोन पर बताते हैं'],
       },
     ],
-    cuisineTitle: 'हमारा भोजन: तीन प्रकार',
+    cuisineTitle: 'हमारा भोजन: मेन्यू की एक झलक',
     cuisineNote: 'ये व्यंजन उदाहरण के रूप में हैं। अंतिम मेन्यू आपके आयोजन के अनुसार तय होता है।',
     cuisines: [
       { icon: '/art/icon-puran-poli.svg', title: 'महाराष्ट्रीयन', dishes: 'पूरन पोली, मोदक, मिसल, भाकरी-पिठला, मसाले भात, वरण-भात' },

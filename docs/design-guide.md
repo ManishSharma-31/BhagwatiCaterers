@@ -23,8 +23,8 @@ Check contrast: body text and buttons must reach WCAG AA (4.5:1 for normal text)
 
 | Role | Font |
 |---|---|
-| Festive headings | Yatra One |
-| Elegant Marathi headings | Tiro Devanagari Marathi |
+| Headings, English and Hindi pages | Yatra One (do not use on Marathi pages: it breaks joined letters when `lang` is Marathi) |
+| Headings, Marathi pages | Tiro Devanagari Marathi |
 | Body | Mukta |
 | Numbers and UI | Poppins |
 

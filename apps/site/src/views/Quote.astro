@@ -138,8 +138,9 @@ const d = qdesign[lang];
   .qd-clear { border: 0; background: none; color: #a11a1a; font: inherit; font-weight: 700; cursor: pointer; min-height: 44px; }
   .quote-page { background: linear-gradient(180deg, #fff6e3 0%, #fdeccb 100%); }
   .q-layout { display: grid; gap: 1.5rem; margin-top: 1.25rem; align-items: start; }
-  @media (min-width: 900px) { .q-layout { grid-template-columns: 340px 1fr; } .q-panel { position: sticky; top: 5.5rem; } }
+  @media (min-width: 900px) { .q-layout { grid-template-columns: 340px 1fr; } }
   .q-panel { background: linear-gradient(160deg, #7a1f2b 0%, #5c1620 100%); color: #fff6e3; border-radius: 20px; padding: 1.5rem; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+  @media (min-width: 900px) { .q-panel { position: sticky; top: 8.75rem; } }
   .q-panel h2 { color: #f2b01e; margin: .5rem 0 .4rem; font-size: 1.5rem; }
   .q-panel p { margin: 0 0 1rem; opacity: .95; }
   .q-logo { display: block; }

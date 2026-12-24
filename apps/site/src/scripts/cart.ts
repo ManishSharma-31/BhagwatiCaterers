@@ -1,5 +1,5 @@
-// Dish cart ("my selection"). Kept only in this browser tab (sessionStorage) and never sent anywhere.
-// It is used to add dishes to the quote message that the visitor sends on WhatsApp.
+// Dish cart ("my selection"). Kept only in this browser tab (sessionStorage).
+// When the visitor sends the quote form, the dishes go into the WhatsApp message and the saved enquiry (see quote.ts).
 export interface CartItem { id: string; n: [string, string, string] } // names in mr, en, hi
 const KEY = 'bc-cart';
 const LANGS = ['mr', 'en', 'hi'];

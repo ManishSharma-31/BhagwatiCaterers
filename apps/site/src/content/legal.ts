@@ -11,28 +11,28 @@ export interface LegalDoc {
   summary: string[]; sections: LegalSection[];
 }
 export interface LegalCommon {
-  updatedLabel: string; updatedDate: string; updatedIso: string; summaryTitle: string; noticeTitle: string; notice: string;
+  updatedLabel: string; updatedDate: string; updatedIso: string; cookiesUpdatedDate: string; summaryTitle: string; noticeTitle: string; notice: string;
   contactTitle: string; ownerLabel: string; phoneLabel: string; waLabel: string; addressLabel: string; emailLabel: string;
   contactCta: string; otherPages: string; onThisPage: string;
 }
 
 export const legalCommon: Record<Lang, LegalCommon> = {
   mr: {
-    updatedLabel: 'शेवटचा बदल', updatedDate: '२७ नोव्हेंबर २०२६', updatedIso: '2026-11-27',
+    updatedLabel: 'शेवटचा बदल', updatedDate: '२७ नोव्हेंबर २०२६', updatedIso: '2026-11-27', cookiesUpdatedDate: '२४ डिसेंबर २०२६',
     summaryTitle: 'थोडक्यात', noticeTitle: 'महत्त्वाची सूचना',
     notice: 'हे धोरण सर्वसाधारण स्वरूपाचे आहे. ते कायदेशीर सल्ला नाही. तुमच्या विशिष्ट अडचणीसाठी कृपया वकिलांचा सल्ला घ्या.',
     contactTitle: 'आमच्याशी संपर्क', ownerLabel: 'मालक व तक्रार निवारण अधिकारी', phoneLabel: 'फोन', waLabel: 'WhatsApp', addressLabel: 'पत्ता', emailLabel: 'ईमेल',
     contactCta: 'संपर्क पृष्ठ पहा', otherPages: 'इतर धोरणे', onThisPage: 'या पृष्ठावर',
   },
   en: {
-    updatedLabel: 'Last updated', updatedDate: '27 November 2026', updatedIso: '2026-11-27',
+    updatedLabel: 'Last updated', updatedDate: '27 November 2026', updatedIso: '2026-11-27', cookiesUpdatedDate: '24 December 2026',
     summaryTitle: 'In short', noticeTitle: 'Please note',
     notice: 'This is a general policy and is not legal advice to you. For your own situation, please consult an advocate.',
     contactTitle: 'Contact us', ownerLabel: 'Owner and grievance officer', phoneLabel: 'Phone', waLabel: 'WhatsApp', addressLabel: 'Address', emailLabel: 'Email',
     contactCta: 'Go to the Contact page', otherPages: 'Other policies', onThisPage: 'On this page',
   },
   hi: {
-    updatedLabel: 'अंतिम अद्यतन', updatedDate: '27 नवंबर 2026', updatedIso: '2026-11-27',
+    updatedLabel: 'अंतिम अद्यतन', updatedDate: '27 नवंबर 2026', updatedIso: '2026-11-27', cookiesUpdatedDate: '24 दिसंबर 2026',
     summaryTitle: 'संक्षेप में', noticeTitle: 'ज़रूरी सूचना',
     notice: 'यह नीति सामान्य स्वरूप की है और कानूनी सलाह नहीं है। अपनी विशेष स्थिति के लिए कृपया किसी अधिवक्ता से सलाह लें।',
     contactTitle: 'हमसे संपर्क करें', ownerLabel: 'मालिक और शिकायत निवारण अधिकारी', phoneLabel: 'फ़ोन', waLabel: 'WhatsApp', addressLabel: 'पता', emailLabel: 'ईमेल',
@@ -253,7 +253,7 @@ export const legal: Record<LegalKey, Record<Lang, LegalDoc>> = {
       ],
       sections: [
         { h: '१. कुकी म्हणजे काय', p: ['कुकी ही वेबसाइट तुमच्या ब्राउझरमध्ये ठेवणारी छोटी फाईल असते. ती तुम्हाला ओळखण्यासाठी किंवा तुमच्या सवयी लक्षात ठेवण्यासाठी वापरली जाऊ शकते. त्यासारखी ब्राउझर स्टोरेज (localStorage) अशी साधनेही असतात.'] },
-        { h: '२. आमची वेबसाइट काय करते', ul: ['ही वेबसाइट स्वतः कोणत्याही कुकीज सेट करत नाही.', 'ती ॲनालिटिक्स, जाहिरात किंवा ट्रॅकिंग कुकीज वापरत नाही आणि तृतीय पक्षाच्या स्क्रिप्ट (उदा. Google Analytics, Facebook Pixel) चालवत नाही.', 'ती तुमची भाषा निवड साठवत नाही. तुम्ही मेनूमध्ये पदार्थ निवडले, तर ती यादी (कार्ट) फक्त तुमच्या ब्राउझरच्या तात्पुरत्या सत्र-स्टोरेजमध्ये राहते. ती कुकी नाही, कोणत्याही सर्व्हरला पाठवली जात नाही आणि टॅब किंवा ब्राउझर बंद केल्यावर पुसली जाते. भाषा बदलणे म्हणजे फक्त दुसऱ्या भाषेच्या पृष्ठावर जाणे.', 'फॉन्ट आणि फोटो आमच्याच सर्व्हरवरून येतात, त्यामुळे ते कुकीज ठेवत नाहीत.'] },
+        { h: '२. आमची वेबसाइट काय करते', ul: ['ही वेबसाइट स्वतः कोणत्याही कुकीज सेट करत नाही.', 'ती ॲनालिटिक्स, जाहिरात किंवा ट्रॅकिंग कुकीज वापरत नाही आणि तृतीय पक्षाच्या स्क्रिप्ट (उदा. Google Analytics, Facebook Pixel) चालवत नाही.', 'ती तुमची भाषा निवड साठवत नाही. तुम्ही मेनूमध्ये पदार्थ निवडले, तर ती यादी (कार्ट) फक्त तुमच्या ब्राउझरच्या तात्पुरत्या सत्र-स्टोरेजमध्ये राहते. ती कुकी नाही आणि टॅब किंवा ब्राउझर बंद केल्यावर पुसली जाते. तुम्ही कोटेशन फॉर्म पाठवला, तरच ती यादी तुमच्या WhatsApp संदेशात आणि आमच्या खाजगी व्यवस्थापन प्रणालीत चौकशीसोबत जाते. भाषा बदलणे म्हणजे फक्त दुसऱ्या भाषेच्या पृष्ठावर जाणे.', 'फॉन्ट आणि फोटो आमच्याच सर्व्हरवरून येतात, त्यामुळे ते कुकीज ठेवत नाहीत.'] },
         { h: '३. तृतीय पक्षांच्या कुकीज', p: ['या वेबसाइटवर WhatsApp (wa.me) आणि Google Maps चे दुवे आहेत. त्यावर क्लिक केल्यावर तुम्ही आमची वेबसाइट सोडता आणि त्या सेवा त्यांच्या स्वतःच्या कुकीज आणि तंत्रज्ञान त्यांच्या स्वतःच्या धोरणांनुसार वापरू शकतात. त्यावर आमचे नियंत्रण नाही. त्यांचे धोरण त्यांच्या वेबसाइटवर वाचा.'] },
         { h: '४. मालकांचा /admin डॅशबोर्ड', p: ['/admin येथे फक्त मालकांसाठी एक खाजगी डॅशबोर्ड आहे. तो काम करण्यासाठी मालकाच्या स्वतःच्या उपकरणावर ब्राउझर स्टोरेज (IndexedDB आणि localStorage, उदा. सेटिंग्ज आणि PIN) वापरतो. हे ट्रॅकिंगसाठी नाही आणि पाहुण्यांच्या उपकरणावर लागू होत नाही.'] },
         { h: '५. कुकीज कशा नियंत्रित किंवा हटवायच्या', p: ['तुमच्या ब्राउझरच्या सेटिंग्जमध्ये (Chrome, Safari, Firefox इ.) तुम्ही कुकीज आणि साइट डेटा पाहू, ब्लॉक किंवा हटवू शकता. त्यासाठी ब्राउझरच्या मदत विभागात "कुकीज" शोधा. कुकीज ब्लॉक केल्यास आमच्या वेबसाइटवर काही फरक पडत नाही, पण इतर वेबसाइट्सवर काही गोष्टी चालणार नाहीत.'] },
@@ -274,7 +274,7 @@ export const legal: Record<LegalKey, Record<Lang, LegalDoc>> = {
       ],
       sections: [
         { h: '1. What a cookie is', p: ['A cookie is a small file that a website places in your browser. It can be used to recognise you or remember your habits. Similar tools include browser storage (localStorage).'] },
-        { h: '2. What our website does', ul: ['This website itself does not set any cookies.', 'It does not use analytics, advertising or tracking cookies, and does not run third-party scripts (such as Google Analytics or Facebook Pixel).', 'It does not store your language choice. If you select dishes on the menu, that list (your cart) is kept only in your browser\'s temporary session storage. It is not a cookie, it is not sent to any server, and it is cleared when you close the tab or browser. Changing language simply takes you to the page in the other language.', 'Fonts and photographs are served from our own server, so they do not set cookies.'] },
+        { h: '2. What our website does', ul: ['This website itself does not set any cookies.', 'It does not use analytics, advertising or tracking cookies, and does not run third-party scripts (such as Google Analytics or Facebook Pixel).', 'It does not store your language choice. If you select dishes on the menu, that list (your cart) is kept only in your browser\'s temporary session storage. It is not a cookie, and it is cleared when you close the tab or browser. Only if you send the quote form does the list go into your WhatsApp message and, with your enquiry, into our private management system. Changing language simply takes you to the page in the other language.', 'Fonts and photographs are served from our own server, so they do not set cookies.'] },
         { h: '3. Third-party cookies', p: ['This website has links to WhatsApp (wa.me) and Google Maps. When you click them you leave our website, and those services may use their own cookies and technologies under their own policies. We do not control them. Please read their policies on their websites.'] },
         { h: '4. The owner\'s /admin dashboard', p: ['There is a private dashboard for the owner at /admin. To work, it uses browser storage (IndexedDB and localStorage, for example for settings and the PIN lock) on the owner\'s own device. This is not for tracking and does not apply to the devices of visitors.'] },
         { h: '5. How to control or delete cookies', p: ['In your browser settings (Chrome, Safari, Firefox and others) you can view, block or delete cookies and site data. Search the browser\'s help for "cookies". Blocking cookies makes no difference on our website, but some things on other websites may stop working.'] },
@@ -295,7 +295,7 @@ export const legal: Record<LegalKey, Record<Lang, LegalDoc>> = {
       ],
       sections: [
         { h: '1. कुकी क्या है', p: ['कुकी एक छोटी फ़ाइल है जो कोई वेबसाइट आपके ब्राउज़र में रखती है। इसका उपयोग आपको पहचानने या आपकी आदतें याद रखने में हो सकता है। ब्राउज़र स्टोरेज (localStorage) जैसे साधन भी ऐसे ही होते हैं।'] },
-        { h: '2. हमारी वेबसाइट क्या करती है', ul: ['यह वेबसाइट स्वयं कोई कुकी सेट नहीं करती।', 'यह एनालिटिक्स, विज्ञापन या ट्रैकिंग कुकीज़ का उपयोग नहीं करती और तृतीय-पक्ष स्क्रिप्ट (जैसे Google Analytics, Facebook Pixel) नहीं चलाती।', 'यह आपकी भाषा की पसंद संग्रहीत नहीं करती। यदि आप मेन्यू में व्यंजन चुनते हैं, तो वह सूची (कार्ट) केवल आपके ब्राउज़र के अस्थायी सेशन स्टोरेज में रहती है। वह कुकी नहीं है, किसी सर्वर को नहीं भेजी जाती और टैब या ब्राउज़र बंद करने पर मिट जाती है। भाषा बदलने का मतलब बस दूसरी भाषा के पृष्ठ पर जाना है।', 'फ़ॉन्ट और तस्वीरें हमारे अपने सर्वर से आती हैं, इसलिए वे कुकीज़ नहीं रखतीं।'] },
+        { h: '2. हमारी वेबसाइट क्या करती है', ul: ['यह वेबसाइट स्वयं कोई कुकी सेट नहीं करती।', 'यह एनालिटिक्स, विज्ञापन या ट्रैकिंग कुकीज़ का उपयोग नहीं करती और तृतीय-पक्ष स्क्रिप्ट (जैसे Google Analytics, Facebook Pixel) नहीं चलाती।', 'यह आपकी भाषा की पसंद संग्रहीत नहीं करती। यदि आप मेन्यू में व्यंजन चुनते हैं, तो वह सूची (कार्ट) केवल आपके ब्राउज़र के अस्थायी सेशन स्टोरेज में रहती है। वह कुकी नहीं है और टैब या ब्राउज़र बंद करने पर मिट जाती है। आप कोटेशन फ़ॉर्म भेजते हैं, तभी वह सूची आपके WhatsApp संदेश में और पूछताछ के साथ हमारे निजी प्रबंधन सिस्टम में जाती है। भाषा बदलने का मतलब बस दूसरी भाषा के पृष्ठ पर जाना है।', 'फ़ॉन्ट और तस्वीरें हमारे अपने सर्वर से आती हैं, इसलिए वे कुकीज़ नहीं रखतीं।'] },
         { h: '3. तृतीय-पक्ष कुकीज़', p: ['इस वेबसाइट पर WhatsApp (wa.me) और Google Maps के लिंक हैं। उन पर क्लिक करने पर आप हमारी वेबसाइट छोड़ते हैं और वे सेवाएँ अपनी नीतियों के अनुसार अपनी कुकीज़ और तकनीकों का उपयोग कर सकती हैं। उन पर हमारा नियंत्रण नहीं है। उनकी नीति उनकी वेबसाइट पर पढ़ें।'] },
         { h: '4. मालिक का /admin डैशबोर्ड', p: ['/admin पर केवल मालिक के लिए एक निजी डैशबोर्ड है। काम करने के लिए वह मालिक के अपने उपकरण पर ब्राउज़र स्टोरेज (IndexedDB और localStorage, जैसे सेटिंग्स और PIN लॉक) का उपयोग करता है। यह ट्रैकिंग के लिए नहीं है और आगंतुकों के उपकरणों पर लागू नहीं होता।'] },
         { h: '5. कुकीज़ को कैसे नियंत्रित या हटाएँ', p: ['अपने ब्राउज़र की सेटिंग्स (Chrome, Safari, Firefox आदि) में आप कुकीज़ और साइट डेटा देख, ब्लॉक या हटा सकते हैं। ब्राउज़र की सहायता में "कुकीज़" खोजें। कुकीज़ ब्लॉक करने से हमारी वेबसाइट पर कोई फ़र्क नहीं पड़ता, पर दूसरी वेबसाइटों पर कुछ चीज़ें काम करना बंद कर सकती हैं।'] },

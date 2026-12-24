@@ -4,6 +4,8 @@
 @import '@fontsource/mukta/latin-700.css';
 @import '@fontsource/yatra-one/devanagari-400.css';
 @import '@fontsource/yatra-one/latin-400.css';
+@import '@fontsource/tiro-devanagari-marathi/devanagari-400.css';
+@import '@fontsource/tiro-devanagari-marathi/latin-400.css';
 
 :root {
   --haldi: #f2b01e;
@@ -22,6 +24,8 @@
   --font-head: 'Yatra One', 'Mukta', 'Noto Sans Devanagari', serif;
   --bar-h: 64px;
 }
+/* Yatra One does not join Devanagari letters when the page language is Marathi (it shows शुद्‌ध, not शुद्ध). */
+:root:lang(mr) { --font-head: 'Tiro Devanagari Marathi', 'Mukta', 'Noto Sans Devanagari', serif; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -46,7 +50,7 @@ p { margin: 0 0 1em; }
 .section.alt { background: var(--cream-2); }
 .center { text-align: center; }
 .lead { font-size: 1.25rem; max-width: 46rem; }
-.center .lead { margin-inline: auto; }
+.center .lead, .lead.center { margin-inline: auto; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .skip { position: absolute; left: -999px; top: 0; background: var(--maroon); color: #fff; padding: .6rem 1rem; z-index: 100; }
@@ -66,7 +70,7 @@ p { margin: 0 0 1em; }
 .btn-ghost { background: transparent; color: var(--maroon); border-color: var(--maroon); }
 .btn-ghost:hover { background: var(--maroon); color: #fff; }
 .btn-row { display: flex; flex-wrap: wrap; gap: .75rem; }
-.center .btn-row { justify-content: center; }
+.center .btn-row, .btn-row.center { justify-content: center; }
 
 /* Header */
 .site-header { background: var(--cream); border-bottom: 3px solid var(--haldi); position: sticky; top: 0; z-index: 50; }
@@ -88,6 +92,14 @@ p { margin: 0 0 1em; }
   .nav { display: none; width: 100%; flex-direction: column; align-items: flex-start; padding: .5rem 0 1rem; }
   .nav.open { display: flex; }
   .head-inner { flex-wrap: wrap; }
+}
+/* Keep the brand and the navigation button on one row on phones */
+@media (max-width: 480px) {
+  .head-inner { column-gap: .5rem; }
+  .brand { gap: .4rem; flex: 1 1 0; }
+  .brand-name { font-size: 1.2rem; }
+  .nav-toggle { padding: .4rem .6rem; font-size: .95rem; }
+  body .action-bar a { padding: 0 .25rem; font-size: 1rem; }
 }
 
 /* Sticky bottom action bar (mobile and desktop) */
@@ -132,6 +144,8 @@ p { margin: 0 0 1em; }
 .site-footer ul { list-style: none; padding: 0; margin: 0; }
 .site-footer li { margin-bottom: .35rem; }
 .fine { font-size: .9rem; opacity: .9; margin-top: 1.5rem; }
+/* Room for the floating action bar, so it never covers the last footer links */
+@media (min-width: 900px) { .site-footer { padding-bottom: calc(var(--bar-h) + 2.5rem); } }
 
 /* Forms */
 .form { display: grid; gap: 1rem; max-width: 640px; }

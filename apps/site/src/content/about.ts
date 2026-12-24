@@ -66,7 +66,7 @@ export const about: Record<Lang, AboutCopy> = {
     lead: 'Bhagwati Caterers is a pure vegetarian catering service in Latur. For over 30 years we have been serving food at family celebrations.',
     ownerTitle: 'Meet our owner',
     ownerRole: 'Owner, Bhagwati Caterers',
-    ownerBody: ['Bhagwati Caterers stands on the 30+ years of experience of Shanti Lal Maharaj. Our work is simple: pure vegetarian food for weddings, functions, parties and pujas for families in Latur and nearby areas.','To talk directly about Maharashtrian, South Indian or Rajasthani food, or about your event, give us a call.'],
+    ownerBody: ['Bhagwati Caterers stands on the 30+ years of experience of Shanti Lal Maharaj. Our work is simple: pure vegetarian food for weddings, functions, parties and pujas for families in Latur and nearby areas.','To talk directly about Maharashtrian, South Indian, Rajasthani, Gujarati, Bengali or Indo-Chinese food, or about your event, give us a call.'],
     ownerAlt: 'Shanti Lal Maharaj, owner of Bhagwati Caterers',
     ownerCall: 'Call Shanti Lal Maharaj',
     whoTitle: 'Who we are',
