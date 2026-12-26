@@ -50,7 +50,9 @@ Every image gets a row in `image-credits.md`. Optimise: AVIF/WebP with `<picture
 
 ## Layout and components
 - Sticky bottom bar on mobile: **Call** and **WhatsApp**, always visible
-- Hero: headline, "pure veg, 30+ years", two buttons (Get a Quote, WhatsApp)
+- Home hero: large food photo first (full width on phones, right half on wide screens), one headline, two buttons (Get a Quote, WhatsApp), then the trust facts. Photo is set by `heroPhoto` in `content/home.ts`
+- Quote form: the five main questions are always visible. Optional ones sit in a "More details" section, folded on phones and open on wide screens
+- Header links collapse into the menu button below 1150px, so they never wrap to a second row
 - Order-type cards (two large, one small)
 - Menu cards with dietary tags (Jain, no onion/garlic, fasting)
 - Trust strip: 30+ years, FSSAI licence number, pure veg mark

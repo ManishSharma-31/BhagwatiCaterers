@@ -89,3 +89,8 @@ Not done yet: sticky Save bars and Delete placement (F08, F10), shorter lead for
 - "Three cuisines" wording removed (the site lists six).
 - Layout: centred home intro lines and buttons, quote panel aligned with the form, footer clear of the floating bar, one-row phone header.
 - Sample testimonials kept for now at the user's request. They must be removed before launch.
+
+## 2026-12-24 Home hero, quote page and header redesign
+- Home page opens with a large food photo (banana-leaf meal, Pexels) instead of the empty mandap. Two buttons only; Call stays in the bottom bar. To be replaced with the owner's own photo.
+- Quote page: town, order type, cuisine, dishes and notes moved into an optional "More details" section, folded on phones. The side panel is hidden on phones. The WhatsApp message and the saved enquiry are unchanged.
+- Header: one row at every width; links move into the menu button below 1150px.

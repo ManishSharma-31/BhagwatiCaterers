@@ -73,6 +73,9 @@ const d = qdesign[lang];
           <p class="err" id="err-guests" aria-live="polite"></p>
         </div>
         </div>
+        <details class="q-more" id="quote-more" open>
+        <summary><span class="q-more-t">{d.more}</span><span class="q-more-n">{d.moreHint}</span><strong id="quote-more-count" class="q-more-c" data-label={d.dishesTitle} hidden></strong></summary>
+        <div class="q-more-body">
         <div class="pair">
         <div>
           <label for="town">{c.town}</label>
@@ -90,7 +93,6 @@ const d = qdesign[lang];
           </select>
         </div>
         </div>
-        <h2 class="q-h"><span>3</span>{d.s3}</h2>
         <fieldset class="opts">
           <legend>{c.cuisine}</legend>
           {cuisineOpts.map((o) => (
@@ -107,6 +109,12 @@ const d = qdesign[lang];
           <label for="notes">{c.notes}</label>
           <textarea id="notes" name="notes" rows="4"></textarea>
         </div>
+        </div>
+        </details>
+        <script is:inline>
+          /* Phones start with the optional questions folded. Without JavaScript they stay open. */
+          if (matchMedia('(max-width: 899px)').matches) document.getElementById('quote-more').open = false;
+        </script>
         <button class="btn btn-wa q-submit" type="submit">💬 {c.submit}</button>
         <p class="note">{c.privacy} <a href={pagePath(lang, 'privacy')}>{ui.privacy[lang]}</a> · <a href={pagePath(lang, 'terms')}>{ui.terms[lang]}</a></p>
       </form>
@@ -140,7 +148,7 @@ const d = qdesign[lang];
   .q-layout { display: grid; gap: 1.5rem; margin-top: 1.25rem; align-items: start; }
   @media (min-width: 900px) { .q-layout { grid-template-columns: 340px 1fr; } }
   .q-panel { background: linear-gradient(160deg, #7a1f2b 0%, #5c1620 100%); color: #fff6e3; border-radius: 20px; padding: 1.5rem; box-shadow: var(--shadow); position: relative; overflow: hidden; }
-  @media (min-width: 900px) { .q-panel { position: sticky; top: 8.75rem; } }
+  @media (min-width: 900px) { .q-panel { position: sticky; top: 7rem; } }
   .q-panel h2 { color: #f2b01e; margin: .5rem 0 .4rem; font-size: 1.5rem; }
   .q-panel p { margin: 0 0 1rem; opacity: .95; }
   .q-logo { display: block; }
@@ -157,6 +165,19 @@ const d = qdesign[lang];
   .q-h:first-of-type { margin-top: 0; }
   .q-h span { width: 2rem; height: 2rem; border-radius: 50%; background: var(--maroon); color: #fff; display: grid; place-items: center; font-size: 1rem; }
   .pair { display: grid; gap: 1rem; }
+  .q-more { border: 2px solid #d9c9a8; border-radius: 14px; background: #fffaf0; }
+  .q-more summary { cursor: pointer; padding: .75rem 1rem; min-height: 48px; }
+  .q-more-t { font-weight: 700; color: var(--maroon); }
+  .q-more-n, .q-more-c { display: block; font-size: .98rem; }
+  .q-more-c[hidden] { display: none; }
+  .q-more-body { display: grid; gap: 1.1rem; padding: .25rem 1rem 1rem; }
+  /* On phones the form comes straight after the title. Call and WhatsApp stay in the bottom bar. */
+  @media (max-width: 899px) {
+    .q-panel, .q-h { display: none; }
+    .quote-page { padding-top: 1.25rem; }
+    .quote-page .lead { font-size: 1.05rem; line-height: 1.55; margin-bottom: 0; }
+    .q-layout { margin-top: 1rem; }
+  }
   @media (min-width: 560px) { .pair { grid-template-columns: 1fr 1fr; } }
   .q-form input:focus, .q-form select:focus, .q-form textarea:focus { outline: 3px solid #f2b01e; border-color: var(--maroon); }
   .q-submit { width: 100%; font-size: 1.15rem; min-height: 56px; box-shadow: 0 6px 16px rgba(30,120,60,.3); }

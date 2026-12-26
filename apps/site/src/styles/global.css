@@ -80,19 +80,21 @@ p { margin: 0 0 1em; }
 .brand-name { font-family: var(--font-head); font-size: 1.35rem; line-height: 1.1; }
 .nav-toggle { display: none; }
 .nav { display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: center; }
-.nav a { text-decoration: none; padding: .4rem .2rem; font-weight: 700; color: var(--ink); }
+.nav a { white-space: nowrap; text-decoration: none; padding: .4rem .2rem; font-weight: 700; color: var(--ink); }
 .nav a[aria-current='page'] { color: var(--kesari-dark); border-bottom: 3px solid var(--kesari); }
 .lang { display: flex; gap: .25rem; }
 .lang a { padding: .25rem .6rem; border: 1px solid var(--maroon); border-radius: 999px; font-size: .95rem; text-decoration: none; color: var(--maroon); font-weight: 700; }
 .lang a[aria-current='true'] { background: var(--maroon); color: #fff; }
 .toran { height: 28px; background-repeat: repeat-x; background-size: auto 100%; background-position: center; }
 
-@media (max-width: 900px) {
-  .nav-toggle { display: inline-flex; min-height: 44px; padding: .4rem .9rem; border: 2px solid var(--maroon); border-radius: 10px; background: transparent; color: var(--maroon); font: 700 1rem var(--font-body); }
+/* Below this width the links and language buttons do not fit on one row, so they move into the menu */
+@media (max-width: 1149px) {
+  .nav-toggle { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; padding: .4rem .9rem; border: 2px solid var(--maroon); border-radius: 10px; background: transparent; color: var(--maroon); font: 700 1rem var(--font-body); }
   .nav { display: none; width: 100%; flex-direction: column; align-items: flex-start; padding: .5rem 0 1rem; }
   .nav.open { display: flex; }
   .head-inner { flex-wrap: wrap; }
 }
+@media (min-width: 1150px) { .nav { flex-wrap: nowrap; column-gap: .7rem; } .brand { flex: none; } }
 /* Keep the brand and the navigation button on one row on phones */
 @media (max-width: 480px) {
   .head-inner { column-gap: .5rem; }

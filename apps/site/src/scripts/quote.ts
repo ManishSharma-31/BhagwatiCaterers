@@ -87,6 +87,8 @@ export function initQuoteForm() {
       row.append(t, b); ul.append(row);
     });
     none.hidden = items.length > 0;
+    const count = document.getElementById('quote-more-count');
+    if (count) { count.hidden = items.length === 0; count.textContent = `${count.dataset.label}: ${items.length}`; }
     document.getElementById('quote-dishes-clear')!.hidden = items.length === 0;
   };
   document.getElementById('quote-dishes-clear')?.addEventListener('click', () => { clearCart(); renderDishes(); });

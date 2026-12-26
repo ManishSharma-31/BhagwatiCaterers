@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { home } from '../content/home';
+import { home, heroPhoto } from '../content/home';
 import { site, waLink, pagePath, type Lang, type PageKey } from '../data/site';
 import { ui } from '../i18n/ui';
 interface Props { lang: Lang; page: PageKey; }
@@ -14,28 +14,25 @@ const icOf = (n: string) => slots.find((s) => s.name === n)!.icon;
 const cuisinePhotos: Array<string | null> = ['misal-pav', 'idli-sambar', 'dal-baati-churma'];
 ---
 <Base lang={lang} page="home" title={c.metaTitle} description={c.metaDescription}>
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <ul class="badges">
-          <li>🌿 {ui.pureVeg[lang]}</li>
-          <li>{ui.yearsExp[lang]}</li>
-          <li>{ui.fssaiCertified[lang]}</li>
-        </ul>
+  <section class="hero home-hero">
+    <picture class="home-hero-photo">
+      <source type="image/webp" srcset={`/photos/${heroPhoto.name}-800.webp 800w, /photos/${heroPhoto.name}-1600.webp 1600w`} sizes="(min-width: 900px) 58vw, 100vw" />
+      <img src={`/photos/${heroPhoto.name}-800.jpg`} alt={heroPhoto.alt[lang]} width="800" height="575" fetchpriority="high" decoding="async" />
+    </picture>
+    <div class="wrap">
+      <div class="home-hero-text">
         <h1>{c.heroTitle}</h1>
         <p class="lead">{c.heroLead}</p>
         <div class="btn-row">
-          <a class="btn btn-primary" href={pagePath(lang, 'quote')}>{ui.getQuote[lang]}</a>
+          <a class="btn hero-quote" href={pagePath(lang, 'quote')}>{ui.getQuote[lang]}</a>
           <a class="btn btn-wa" href={waLink(lang)} target="_blank" rel="noopener">💬 {ui.whatsapp[lang]}</a>
-          <a class="btn btn-ghost" href={`tel:+${site.phoneIntl}`}>📞 {site.phone}</a>
         </div>
+        <ul class="hero-facts">
+          <li>{ui.pureVeg[lang]}</li>
+          <li>{ui.yearsExp[lang]}</li>
+          <li>{ui.fssaiCertified[lang]}</li>
+        </ul>
       </div>
-      <figure class="hero-photo">
-        <picture>
-          <source type="image/webp" srcset="/photos/hero-wedding-decor-800.webp 800w, /photos/hero-wedding-decor-1600.webp 1600w" sizes="(min-width: 900px) 40vw, 100vw" />
-          <img src="/photos/hero-wedding-decor-800.jpg" alt={altOf('hero-wedding-decor')} width="800" height="1000" fetchpriority="high" decoding="async" />
-        </picture>
-      </figure>
     </div>
   </section>
 
@@ -127,10 +124,23 @@ const cuisinePhotos: Array<string | null> = ['misal-pav', 'idli-sambar', 'dal-ba
   </section>
 </Base>
 <style>
-  .hero-photo { margin: 0; }
-  .hero-photo img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 40%; border-radius: var(--radius, 14px); box-shadow: var(--shadow); display: block; }
-  @media (min-width: 900px) { .hero-photo img { aspect-ratio: 4 / 5; } }
-  .rep, .hero-photo :global(.rep) { font-size: .8rem; color: #6b5a50; margin: .35rem 0 0; text-align: center; }
+  /* Food photo first: full width on phones, bleeding off the right edge on wide screens */
+  .home-hero { background: var(--maroon); color: var(--cream); padding: 0; position: relative; overflow: hidden; }
+  .home-hero-photo img { width: 100%; height: clamp(190px, 33svh, 420px); object-fit: cover; object-position: 60% 60%; }
+  .home-hero-text { padding: 1.25rem 0 1.75rem; }
+  .home-hero h1 { color: var(--cream); font-size: clamp(1.75rem, 7vw, 3.1rem); line-height: 1.25; margin-bottom: .6rem; text-wrap: balance; }
+  .home-hero .lead { font-size: 1.1rem; line-height: 1.6; margin-bottom: 1.1rem; }
+  .hero-quote { background: var(--haldi); color: #4a0f18; }
+  .hero-quote:hover { background: #ffc94d; }
+  .home-hero .btn:focus-visible { outline-color: #fff; }
+  .hero-facts { list-style: none; display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; margin: 1.2rem 0 0; padding: 0; font-weight: 700; color: #ffd98a; }
+  @media (max-width: 899px) { .home-hero .btn { flex: 1 1 auto; padding-inline: 1rem; } }
+  @media (min-width: 900px) {
+    .home-hero-photo img { position: absolute; inset: 0 0 0 auto; width: calc(50% + 60px); height: 100%; object-position: 20% 50%; }
+    .home-hero-text { width: 41%; min-height: 540px; padding: 3rem 0; display: flex; flex-direction: column; justify-content: center; }
+    .home-hero h1 { font-size: clamp(2.1rem, 3.9vw, 3.1rem); }
+    .home-hero .lead { font-size: 1.2rem; }
+  }
   .ph { margin: -.4rem -.4rem .8rem; }
   .ph :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; display: block; }
   .ph :global(.rep) { font-size: .75rem; color: #6b5a50; margin: .25rem 0 0; }
