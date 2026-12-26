@@ -17,16 +17,18 @@ export interface Testimonial {
   rating?: 1 | 2 | 3 | 4 | 5;
 }
 
-// TEMPORARY SAMPLE CARDS (preview only). DELETE ALL "SAMPLE" ENTRIES before the site goes public, and add real reviews.
-export const testimonials: Testimonial[] = [
-  { name: 'Sample Customer 1', about: 'SAMPLE – Wedding, Latur', text: 'SAMPLE TEXT: This is a placeholder card to preview the slider. A real customer review will appear here.', lang: 'en', rating: 5 },
-  { name: 'Sample Customer 2', about: 'SAMPLE – Housewarming, Ausa', text: 'SAMPLE TEXT: This is a placeholder card to preview the slider. A real customer review will appear here.', lang: 'en', rating: 5 },
-  { name: 'Sample Customer 3', about: 'SAMPLE – Birthday party, Udgir', text: 'SAMPLE TEXT: This is a placeholder card to preview the slider. A real customer review will appear here.', lang: 'en', rating: 4 },
-  { name: 'Sample Customer 4', about: 'SAMPLE – Corporate lunch, Nilanga', text: 'SAMPLE TEXT: This is a placeholder card to preview the slider. A real customer review will appear here.', lang: 'en', rating: 5 },
-];
+// Empty on purpose: the section stays hidden until real reviews are added here or Google reviews are connected
+// (docs/google-reviews-setup.md).
+export const testimonials: Testimonial[] = [];
 
 export const testimonialsTitle: Record<Lang, { title: string; prev: string; next: string; goto: string }> = {
   mr: { title: 'आमचे ग्राहक काय म्हणतात', prev: 'मागील अभिप्राय', next: 'पुढील अभिप्राय', goto: 'अभिप्राय' },
   en: { title: 'What our customers say', prev: 'Previous review', next: 'Next review', goto: 'Review' },
   hi: { title: 'हमारे ग्राहक क्या कहते हैं', prev: 'पिछली समीक्षा', next: 'अगली समीक्षा', goto: 'समीक्षा' },
+};
+
+export const googleReviewsText: Record<Lang, { count: string; write: string; all: string; view: string; report: string; stars: string; note: string; policy: string }> = {
+  mr: { count: '({n} रेटिंग)', write: 'Google वर अभिप्राय द्या', all: 'सर्व अभिप्राय पाहा', view: 'Google Maps वर पाहा', report: 'तक्रार करा', stars: 'तारे', note: 'हे अभिप्राय थेट Google वरून येतात. Google त्यांना समर्पकतेनुसार क्रम देते; आम्ही ते निवडत किंवा बदलत नाही. Google अभिप्रायांची पडताळणी करत नाही.', policy: 'Google चे अभिप्राय धोरण' },
+  en: { count: '({n} ratings)', write: 'Review us on Google', all: 'See all reviews', view: 'View on Google Maps', report: 'Report', stars: 'stars', note: 'These reviews come live from Google, which sorts them by relevance. We do not choose or edit them. Reviews are not verified by Google.', policy: 'Google review policy' },
+  hi: { count: '({n} रेटिंग)', write: 'Google पर समीक्षा दें', all: 'सभी समीक्षाएँ देखें', view: 'Google Maps पर देखें', report: 'शिकायत करें', stars: 'सितारे', note: 'ये समीक्षाएँ सीधे Google से आती हैं। Google इन्हें प्रासंगिकता के अनुसार क्रम देता है; हम इन्हें चुनते या बदलते नहीं। Google समीक्षाओं की पुष्टि नहीं करता।', policy: 'Google की समीक्षा नीति' },
 };

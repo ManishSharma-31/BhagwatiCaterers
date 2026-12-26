@@ -84,6 +84,11 @@ const d = qdesign[lang];
             {site.areas.map((a) => <option value={a.key}>{a[lang]}</option>)}
             <option value="other">{otherTown[lang]}</option>
           </select>
+          <div id="town-other-box" class="town-other" hidden>
+            <label for="townName">{c.townName} *</label>
+            <input id="townName" name="townName" type="text" maxlength="40" autocomplete="address-level2" aria-describedby="err-townName" />
+            <p class="err" id="err-townName" aria-live="polite"></p>
+          </div>
         </div>
         <div>
           <label for="order">{c.order}</label>
@@ -164,7 +169,8 @@ const d = qdesign[lang];
   .q-h { display: flex; align-items: center; gap: .6rem; font-size: 1.25rem; color: var(--maroon); margin: .6rem 0 0; padding-bottom: .4rem; border-bottom: 2px dashed #ecd9a8; }
   .q-h:first-of-type { margin-top: 0; }
   .q-h span { width: 2rem; height: 2rem; border-radius: 50%; background: var(--maroon); color: #fff; display: grid; place-items: center; font-size: 1rem; }
-  .pair { display: grid; gap: 1rem; }
+  .pair { display: grid; gap: 1rem; align-items: start; }
+  .town-other { margin-top: .8rem; }
   .q-more { border: 2px solid #d9c9a8; border-radius: 14px; background: #fffaf0; }
   .q-more summary { cursor: pointer; padding: .75rem 1rem; min-height: 48px; }
   .q-more-t { font-weight: 700; color: var(--maroon); }

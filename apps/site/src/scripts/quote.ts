@@ -15,17 +15,17 @@ export async function saveEnquiry(p: EnquiryPayload, f: typeof fetch = fetch): P
 }
 export interface QuoteValues {
   name: string; phone: string; event: string; date: string; guests: string;
-  town: string; order: string; cuisines: string[]; notes: string; dishes?: string[];
+  town: string; order: string; cuisines: string[]; notes: string; dishes?: string[]; townName?: string;
 }
 export interface QuoteLabels {
   greeting: string; name: string; phone: string; event: string; date: string; guests: string;
   town: string; order: string; cuisine: string; dishes: string; notes: string; thanks: string;
-  errors: { name: string; phone: string; event: string; guests: string; date: string };
+  errors: { name: string; phone: string; event: string; guests: string; date: string; townName: string };
 }
 export const cleanPhone = (p: string) => p.replace(/[\s\-()]/g, '').replace(/^(\+91|91|0)(?=\d{10}$)/, '');
 export const validPhone = (p: string) => /^[6-9]\d{9}$/.test(cleanPhone(p));
 
-type Field = 'name' | 'phone' | 'event' | 'guests' | 'date';
+type Field = 'name' | 'phone' | 'event' | 'guests' | 'date' | 'townName';
 /** Today as YYYY-MM-DD in the visitor's own time zone (not UTC), so "today" is never rejected. */
 export const todayLocal = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 
@@ -38,6 +38,8 @@ export function validate(v: QuoteValues, e: QuoteLabels['errors']): Partial<Reco
   // Whole number, 1 or more. No upper limit.
   if (!/^\d+$/.test(v.guests.trim()) || !Number.isSafeInteger(g) || g < 1) out.guests = e.guests;
   if (v.date && v.date < todayLocal()) out.date = e.date;
+  // townName is undefined unless the visitor picked "Other" as the town.
+  if (v.townName !== undefined && !v.townName.trim()) out.townName = e.townName;
   return out;
 }
 
@@ -94,35 +96,44 @@ export function initQuoteForm() {
   document.getElementById('quote-dishes-clear')?.addEventListener('click', () => { clearCart(); renderDishes(); });
   renderDishes();
   window.addEventListener('pageshow', renderDishes);
+  // "Other" town: ask for its name.
+  const townSel = form.elements.namedItem('town') as HTMLSelectElement;
+  const townBox = document.getElementById('town-other-box') as HTMLElement;
+  const syncTown = () => { townBox.hidden = townSel.value !== 'other'; (form.elements.namedItem('townName') as HTMLInputElement).required = !townBox.hidden; };
+  townSel.addEventListener('change', syncTown);
+  syncTown();
+  window.addEventListener('pageshow', syncTown);
   form.addEventListener('submit', (ev) => {
     ev.preventDefault();
     const fd = new FormData(form);
     if (fd.get('website')) return; // honeypot
+    const townName = fd.get('town') === 'other' ? String(fd.get('townName') || '').trim() : undefined;
     const v: QuoteValues = {
       name: String(fd.get('name') || ''), phone: String(fd.get('phone') || ''),
       event: opt('event'), date: String(fd.get('date') || ''), guests: String(fd.get('guests') || ''),
-      town: opt('town'), order: opt('order'),
+      town: townName ?? opt('town'), townName, order: opt('order'),
       cuisines: Array.from(form.querySelectorAll<HTMLInputElement>('input[name=cuisine]:checked')).map((i) => i.parentElement!.textContent!.trim()),
       notes: String(fd.get('notes') || ''),
       dishes: names(),
     };
     const raw = { event: String(fd.get('event') || ''), guests: v.guests };
     const errs = validate({ ...v, event: raw.event }, labels.errors);
-    (['name', 'phone', 'event', 'guests', 'date'] as const).forEach((k) => {
+    (['name', 'phone', 'event', 'guests', 'date', 'townName'] as const).forEach((k) => {
       const el = document.getElementById(`err-${k}`)!;
       const input = form.elements.namedItem(k) as HTMLElement;
       el.textContent = errs[k] || '';
       input.setAttribute('aria-invalid', errs[k] ? 'true' : 'false');
     });
     const first = Object.keys(errs)[0];
+    if (first === 'townName') (document.getElementById('quote-more') as HTMLDetailsElement).open = true;
     if (first) { (form.elements.namedItem(first) as HTMLElement).focus(); return; }
     const msg = buildMessage(v, labels);
     const cuisineKeys = Array.from(form.querySelectorAll<HTMLInputElement>('input[name=cuisine]:checked')).map((i) => i.value);
     void saveEnquiry({
       name: v.name.trim().slice(0, 120), phone: cleanPhone(v.phone), event_type: raw.event, event_date: v.date || null,
-      guests: Number(v.guests), town: String(fd.get('town') || '') || null, order_type: String(fd.get('order') || '') || null,
+      guests: Number(v.guests), town: townName ?? (String(fd.get('town') || '') || null), order_type: String(fd.get('order') || '') || null,
       cuisines: cuisineKeys.join(',') || null, dishes: (v.dishes || []).join('; ').slice(0, 6000) || null,
-      notes: v.notes.trim().slice(0, 1500) || null, lang: document.documentElement.lang === 'en' ? 'en' : document.documentElement.lang === 'hi' ? 'hi' : 'mr',
+      notes: v.notes.trim().slice(0, 1500) || null, lang: ['mr', 'en', 'hi'][langIndex()],
     });
     msgBox.textContent = msg;
     const waBtn = document.getElementById('quote-wa') as HTMLAnchorElement | null;

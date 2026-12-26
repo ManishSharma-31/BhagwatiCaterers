@@ -45,7 +45,7 @@
 
 ## 2026-11-27 owner photo and email
 - Owner photo added to About (owner-supplied, 375x666 source, cropped 4:5 and upscaled 2x, so slightly soft; ask for a higher-resolution original later). Owner consented by supplying it.
-- Email set to manishsharmadota@gmail.com "for now" (site.ts `email`); shown on Contact, footer, legal pages and JSON-LD.
+- Email set to a personal Gmail address "for now" (site.ts `email`); shown on Contact, footer, legal pages and JSON-LD.
 
 ## 2026-11-27 "representative image" wording
 - Owner asked to remove all "representative / not our own dish" wording except the photo clause in the Terms (section 5). Removed from image captions, Gallery note and meta description, and Credits intro. Credits page keeps the photographer, source and licence table (needed for CC BY-SA attribution).
@@ -102,3 +102,11 @@ Not done yet: sticky Save bars and Delete placement (F08, F10), shorter lead for
 - Home page opens with a large food photo (banana-leaf meal, Pexels) instead of the empty mandap. Two buttons only; Call stays in the bottom bar. To be replaced with the owner's own photo.
 - Quote page: town, order type, cuisine, dishes and notes moved into an optional "More details" section, folded on phones. The side panel is hidden on phones. The WhatsApp message and the saved enquiry are unchanged.
 - Header: one row at every width; links move into the menu button below 1150px.
+
+## 2026-12-26 Google reviews, business email, "Other" town
+- Reviews on the home page will come live from Google (Places API, through the Vercel function `apps/site/api/reviews.js`). They switch on when `GOOGLE_PLACE_ID` is set in Vercel; until then the reviews section is hidden (sample cards removed because the site is public). Setup: `google-reviews-setup.md`. No review schema is added.
+- Business email is now info@bhagwati-caterers.in (site.ts), replacing the temporary personal address.
+- Quote form: choosing "Other" as the town asks for its name. The name goes into the WhatsApp message, the saved enquiry and the admin lead.
+- Address and phone stay as they are on the website; the difference from the printed menu is left alone at the user's request.
+- Site is live on Vercel. Legal pages now name Vercel as the host, and their "last updated" date is 26 December 2026.
+- Fixed: enquiries from the English and Hindi pages were saved with the language "mr". Older saved enquiries keep the wrong language.

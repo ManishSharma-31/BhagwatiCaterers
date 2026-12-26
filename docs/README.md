@@ -12,6 +12,7 @@ Keep these documents current. Every change that affects design, content, archite
 | `research/02-latur-market-and-seo.md` | Local market, competitors, SEO, FSSAI display | Done |
 | `research/03-architecture-and-hosting.md` | Tech stack, hosting, payments, security | Done |
 | `MASTER-PLAN.md` | Consolidated plan, phases, sitemap | Draft |
+| `google-reviews-setup.md` | How to connect Google reviews to the home page | Ready to follow |
 | `design-guide.md` | Colours, fonts, motifs, components | Draft |
 | `image-credits.md` | Every image/graphic with source and licence | Draft |
 | `content-plan.md` | Page-by-page content in Marathi, English, Hindi | Draft |

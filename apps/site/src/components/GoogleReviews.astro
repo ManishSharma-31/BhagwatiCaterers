@@ -1,0 +1,37 @@
+---
+// Live Google reviews. The section stays hidden until reviews arrive, so a Google error never leaves an empty box.
+// Google's display rules: author name, photo and link; a way to view and report each review; the words "Google Maps"
+// unchanged; and a note on how reviews are ordered. Do not filter, reorder, edit or store the reviews.
+import { testimonialsTitle, googleReviewsText } from '../content/testimonials';
+import type { Lang } from '../data/site';
+import '../styles/testimonials.css';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = testimonialsTitle[lang];
+const g = googleReviewsText[lang];
+---
+<section class="section alt testi" data-google data-lang={lang} data-view={g.view} data-report={g.report} data-stars={g.stars} data-goto={t.goto} data-count={g.count} aria-labelledby="testi-h" hidden>
+  <div class="wrap">
+    <div class="testi-head">
+      <div>
+        <h2 id="testi-h">{t.title}</h2>
+        <p class="g-sum"><span class="testi-stars" aria-hidden="true">★</span> <strong data-g="rating"></strong> <span data-g="count"></span> · <span class="g-maps" translate="no">Google Maps</span></p>
+      </div>
+      <div class="testi-arrows">
+        <button type="button" class="testi-btn" data-dir="-1" aria-label={t.prev}>←</button>
+        <button type="button" class="testi-btn" data-dir="1" aria-label={t.next}>→</button>
+      </div>
+    </div>
+    <div class="testi-track" tabindex="0" role="region" aria-roledescription="carousel" aria-label={t.title}></div>
+    <div class="testi-dots" role="group" aria-label={t.title}></div>
+    <div class="btn-row center">
+      <a class="btn btn-primary" data-g="write" target="_blank" rel="noopener">{g.write}</a>
+      <a class="btn btn-ghost" data-g="all" target="_blank" rel="noopener">{g.all}</a>
+    </div>
+    <p class="note center g-note">{g.note} <a href="https://support.google.com/contributionpolicy/answer/7422880" target="_blank" rel="noopener">{g.policy}</a></p>
+  </div>
+</section>
+<script>
+  import { initGoogleReviews } from '../scripts/google-reviews';
+  initGoogleReviews();
+</script>

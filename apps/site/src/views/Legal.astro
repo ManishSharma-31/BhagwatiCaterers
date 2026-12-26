@@ -1,7 +1,8 @@
 ---
 // Shared view for Terms, Privacy and Cookie pages. Text lives in src/content/legal.ts.
 import Base from '../layouts/Base.astro';
-import { legal, legalCommon, type LegalKey } from '../content/legal';
+import { legal, legalCommon, googleReviewsNotice, type LegalKey } from '../content/legal';
+import { googleReviewsOn } from '../data/google-reviews';
 import { ui } from '../i18n/ui';
 import { site, waLink, fullAddress, pagePath, type Lang, type PageKey } from '../data/site';
 interface Props { lang: Lang; page: PageKey; }
@@ -9,6 +10,7 @@ const { lang, page } = Astro.props;
 const key = page as LegalKey;
 const d = legal[key][lang];
 const k = legalCommon[lang];
+const gn = googleReviewsOn && page !== 'terms' ? googleReviewsNotice[lang] : null;
 const others = (['terms', 'privacy', 'cookies'] as const).filter((x) => x !== key);
 ---
 <Base lang={lang} page={page} title={d.metaTitle} description={d.metaDescription}>
@@ -16,7 +18,7 @@ const others = (['terms', 'privacy', 'cookies'] as const).filter((x) => x !== ke
     <div class="wrap prose">
       <h1>{d.title}</h1>
       <p class="lead">{d.lead}</p>
-      <p class="updated">{k.updatedLabel}: <time datetime={page === 'cookies' ? '2026-12-24' : k.updatedIso}>{page === 'cookies' ? k.cookiesUpdatedDate : k.updatedDate}</time></p>
+      <p class="updated">{k.updatedLabel}: <time datetime={k.updatedIso}>{k.updatedDate}</time></p>
 
       <aside class="summary card" aria-labelledby="sum-h">
         <h2 id="sum-h">{k.summaryTitle}</h2>
@@ -34,6 +36,13 @@ const others = (['terms', 'privacy', 'cookies'] as const).filter((x) => x !== ke
           {s.ul && <ul>{s.ul.map((x) => <li>{x}</li>)}</ul>}
         </section>
       ))}
+
+      {gn && (
+        <section>
+          <h2>{gn.h}</h2>
+          <p>{gn.p} <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">{gn.link}</a></p>
+        </section>
+      )}
 
       <section class="contact-box card">
         <h2>{k.contactTitle}</h2>

@@ -25,7 +25,8 @@ export function enquiryToLead(r: EnquiryRow): Lead {
   return {
     id: 'enq-' + r.id, createdAt: r.created_at || now, updatedAt: now,
     name: r.name, phone: r.phone, eventType: EVENT[r.event_type ?? ''] ?? 'other', eventDate: r.event_date || undefined, guests: r.guests,
-    town: r.town ? TOWN[r.town] ?? '' : '', orderType: ORDER[r.order_type ?? ''] ?? 'not-sure',
+    // A town that is not in the list was typed by the customer. (Old enquiries may hold just 'other'.)
+    town: !r.town || r.town === 'other' ? '' : TOWN[r.town] ?? r.town, orderType: ORDER[r.order_type ?? ''] ?? 'not-sure',
     cuisines: keys.map((k) => CUISINE[k]).filter(Boolean), notes, status: 'new', source: 'website',
   };
 }
