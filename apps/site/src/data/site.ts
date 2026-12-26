@@ -2,7 +2,7 @@
 export type Lang = 'mr' | 'en' | 'hi';
 export const LANGS: Lang[] = ['mr', 'en', 'hi'];
 export const DEFAULT_LANG: Lang = 'mr';
-export const SITE_URL = 'https://bhagwaticaterers.in'; // placeholder domain
+export const SITE_URL = 'https://bhagwati-caterers.in'; // real domain
 
 type L3 = Record<Lang, string>;
 

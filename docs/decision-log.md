@@ -83,6 +83,14 @@ Not done yet: sticky Save bars and Delete placement (F08, F10), shorter lead for
 - Testimonials slider built but list is empty by design (real, consented reviews only). Add to `src/content/testimonials.ts`; photos in `public/photos/testimonials/`.
 - UAT fixes: stable seed menu ids, payment amount cap, nav label, footer tap targets, branded 404.
 
+## Improvement pass (design, security, SEO skills)
+- Added security headers (CSP, HSTS, frame-ancestors none, nosniff, referrer and permissions policy) in `apps/site/public/_headers` (Netlify, Cloudflare Pages) and `apps/site/vercel.json` (Vercel). CSP checked on home, quote, menu and admin: no violations.
+- Schema.org: added founder, hasMenu, contactPoint, knowsLanguage; robots max-image-preview; twitter and og image alt tags.
+- Footer: page links in two columns on desktop.
+- `npm audit` shows only build-time dev dependencies (css-what via astro tooling), not shipped to visitors; the suggested fix downgrades Astro, so left alone.
+- Still open: real domain (canonical/sitemap placeholder), real testimonials, owner facts for FAQ/booking terms, Google Business Profile.
+- Domain set to bhagwati-caterers.in (canonical, hreflang, sitemap, robots, JSON-LD).
+
 ## 2026-12-24 Marathi heading font and layout fixes
 - Marathi headings now use Tiro Devanagari Marathi. Yatra One showed broken joined letters (शुद्‌ध instead of शुद्ध) whenever the page language was Marathi. English and Hindi keep Yatra One.
 - Cookie Policy corrected in mr/en/hi: selected dishes are saved with the enquiry when the quote form is sent. Its "last updated" date is now separate from Terms and Privacy.
